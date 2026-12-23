@@ -75,17 +75,20 @@ These will be numbered as `Figure 1a` and `Figure 1b`, etc. For example:
 :label: subFigure
 :align: left
 
-![Banff, Canada](https://github.com/rowanc1/pics/blob/main/banff-wide.png)
-![Golden Gate Bridge, San Francisco](https://github.com/rowanc1/pics/blob/main/sfo-wide.png)
+(subFigure-banff)=
+![Banff, Canada](./images/banff-wide.jpg)
+
+(subFigure-sfo)=
+![Golden Gate Bridge, San Francisco](./images/sfo-wide.jpg)
 
 We saw some great things on our trips this year to Banff, Canada 🇨🇦 and San Francisco, USA 🌉.
 :::
 
-You can cross-reference either the whole figure [@subFigure], or an individual subfigure [@subFigure-a] or [@subFigure-b].
-Each subfigure is given an implicit reference that matches the figure label with a suffix of their letter. For example, let's say you have a parent figure and give it a label `my-figure`, and it has two sub-figures. Each subfigure can be referred to as `#my-figure-a` and `#my-figure-b`, respectively.
+You can cross-reference either the whole figure [@subFigure], or an individual subfigure [@subFigure-banff] or [@subFigure-sfo].
+To do so, give each subfigure [its own label](#label-anything), as in the example below for `my-figure-fruit`.
 
-If you provide a [label for a specific subfigure](#label-anything), that label will be used instead of the implicit label.
-
+If you do not label a subfigure, it is given an implicit reference that matches the figure label with a suffix of its letter. For example, let's say you have a parent figure and give it a label `my-figure`, and it has two sub-figures. Each subfigure can be referred to as `#my-figure-a` and `#my-figure-b`, respectively.
+These letters depend on the order of the subfigures, so MyST will warn you when you link to an implicit reference. If you provide a label for a specific subfigure, that label will be used instead of the implicit label.
 
 ```{myst}
 :::{figure}
@@ -115,8 +118,8 @@ can be used to create a two-column grid of images with aligned bottoms and a gap
 :label: fig_combined2
 :width: 100%
 
-![Banff, Canada](https://github.com/rowanc1/pics/blob/main/banff-wide.png)
-![Golden Gate Bridge, San Francisco](https://github.com/rowanc1/pics/blob/main/sfo-wide.png)
+![Banff, Canada](./images/banff-wide.jpg)
+![Golden Gate Bridge, San Francisco](./images/sfo-wide.jpg)
 
 Some lovely pictures
 ::::
@@ -133,9 +136,9 @@ The example below uses one column on narrow screens and two on wide ones (`1 1 2
 
 :::{grid} 1 1 2 2
 
-![Here is some fruit 🍏](https://github.com/rowanc1/pics/blob/main/apples-wide.png?raw=true)
+![Here is some fruit 🍏](./images/apples-wide.jpg)
 
-![My vacation pics! 🏝](https://github.com/rowanc1/pics/blob/main/ocean-wide.png?raw=true)
+![My vacation pics! 🏝](./images/ocean-wide.jpg)
 :::
 
 Pictures of fruit and the ocean.
