@@ -82,6 +82,28 @@ function createSubfigure(node: GenericNode, parent: GenericParent): GenericParen
 }
 
 /**
+ * Replace loaded include nodes with their children, as if the content was written inline
+ *
+ * Any label on the include is moved to the first child, unless that child has its own.
+ * Includes without children, i.e. where the file failed to load, are left unchanged.
+ */
+function unwrapIncludes(nodes: GenericNode[]): GenericNode[] {
+  return nodes.flatMap((node) => {
+    if (node.type !== 'include' || !node.children) return [node];
+    const [child] = node.children;
+    if (child) {
+      if (child.identifier) {
+        delete node.identifier;
+        delete node.label;
+        delete node.html_id;
+      }
+      transferTargetAttrs(node, child);
+    }
+    return unwrapIncludes(node.children);
+  });
+}
+
+/**
  * Lifts images out of paragraph that only contains images and newlines
  *
  * This handles the case of:
@@ -116,6 +138,7 @@ function hoistContentOutOfParagraphs(tree: GenericParent) {
 /**
  * Update container children and add sub-figures
  *
+ * - Included content is treated the same as content written directly in the container.
  * - Valid container nodes are ensured to be first children.
  *   These include image/iframe/table/code/embed/block/container/anywidget/grid nodes.
  * - If multiple of these are present, they are nested as sub-figures.
@@ -131,6 +154,7 @@ export function containerChildrenTransform(tree: GenericParent, vfile: VFile) {
     if (container.kind === 'quote') {
       return;
     }
+    container.children = unwrapIncludes(container.children);
     hoistContentOutOfParagraphs(container);
     let subfigures: GenericNode[] = [];
     let placeholderImage: GenericNode | undefined;
