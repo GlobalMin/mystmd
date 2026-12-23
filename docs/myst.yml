@@ -174,7 +174,8 @@ site:
   options:
     style: public/style.css
     analytics_plausible: jupyterbook.org
+    redirects:
+      - /integrating-jupyter -> /in-page-execution
   parts:
-    # This just tests this locally, it shouldn't be in the mystmd.org/guide site
-    # Note the CSS won't work because we aren't pulling it in
-    footer: https://github.com/jupyter-book/jupyterbook.org/raw/refs/heads/main/docs/_site/footer.md
+    # A local footer with built-in MyST syntax only, so it needs no extra plugins or CSS
+    footer: footer.md
